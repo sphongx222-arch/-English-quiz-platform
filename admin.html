@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EngPrep Admin — Quản Lý & Tạo Bài Kiểm Tra</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 antialiased">
+
+  <!-- Thanh điều hướng -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="index.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors">
+          ← Trang chủ
+        </a>
+        <div class="h-5 w-px bg-slate-200"></div>
+        <span class="text-base font-extrabold text-slate-900">EngPrep Admin</span>
+      </div>
+      <div id="admin-header-actions" class="hidden flex items-center gap-3">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold border border-emerald-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Đã kết nối Google Drive
+        </span>
+        <button
+          type="button"
+          id="btn-logout"
+          class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition-colors"
+        >
+          Đăng xuất
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast thông báo -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- MÀN HÌNH 1: ĐĂNG NHẬP ADMIN (CHỈ CẦN MẬT KHẨU) -->
+  <main id="login-screen" class="flex-1 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm max-w-md w-full p-6 sm:p-8">
+      <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-xl mb-4 shadow-md shadow-blue-600/20">
+        A
+      </div>
+      <h1 class="text-xl font-extrabold text-slate-900">Đăng nhập Quản trị viên</h1>
+      <p class="mt-1 text-sm text-slate-500">
+        Nhập mật khẩu Admin để thêm, cập nhật đề thi và tạo link bài kiểm tra cho học sinh.
+      </p>
+
+      <form id="login-form" class="mt-6 space-y-4">
+        <div>
+          <label for="input-admin-password" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Mật khẩu Admin
+          </label>
+          <input
+            type="password"
+            id="input-admin-password"
+            required
+            autofocus
+            placeholder="Nhập mật khẩu trong Code.gs"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+          />
+        </div>
+
+        <button
+          type="submit"
+          id="btn-login"
+          class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm transition-colors"
+        >
+          Đăng nhập vào hệ thống
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- MÀN HÌNH 2: BẢNG ĐIỀU KHIỂN ADMIN -->
+  <main id="dashboard-screen" class="hidden flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- CỘT TRÁI (5/12): DANH SÁCH ĐỀ HIỆN CÓ -->
+      <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-extrabold text-slate-900">Kho đề thi trên Drive</h2>
+            <p class="text-xs text-slate-500">Chọn một đề để cập nhật hoặc lấy link gửi học sinh.</p>
+          </div>
+          <button
+            type="button"
+            id="btn-new-exam"
+            class="px-3 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold transition-colors shrink-0"
+          >
+            + Tạo đề mới
+          </button>
+        </div>
+
+        <div id="exam-list-container" class="space-y-3 max-h-[680px] overflow-y-auto pr-1">
+          <!-- Render động qua JS -->
+        </div>
+      </section>
+
+      <!-- CỘT PHẢI (7/12): FORM THÊM / CẬP NHẬT ĐỀ & TẠO BÀI KIỂM TRA -->
+      <section class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <h2 id="editor-heading" class="text-lg font-extrabold text-slate-900">Thêm đề thi mới</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Điền thông tin và dán JSON đề thi 50 câu bên dưới.</p>
+          </div>
+          <span id="editing-badge" class="hidden px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-semibold">
+            Đang chỉnh sửa đề cũ
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="meta-id" class="block text-xs font-bold text-slate-700 mb-1">
+              Mã đề (ID dùng trên link) <span class="text-rose-500">*</span>
+            </label>
+            <input
+              type="text"
+              id="meta-id"
+              placeholder="vd: unit-1-education"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+            />
+          </div>
+          <div>
+            <label for="meta-category" class="block text-xs font-bold text-slate-700 mb-1">
+              Chuyên đề
+            </label>
+            <select
+              id="meta-category"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+            >
+              <option value="Từ vựng theo chủ đề">Từ vựng theo chủ đề</option>
+              <option value="Ngữ pháp">Ngữ pháp</option>
+              <option value="Đề tổng hợp">Đề tổng hợp</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="meta-title" class="block text-xs font-bold text-slate-700 mb-1">
+            Tiêu đề bài kiểm tra <span class="text-rose-500">*</span>
+          </label>
+          <input
+            type="text"
+            id="meta-title"
+            placeholder="VD: Unit 1: Education & Lifelong Learning (50 câu)"
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+          />
+        </div>
+
+        <div>
+          <label for="meta-description" class="block text-xs font-bold text-slate-700 mb-1">
+            Mô tả ngắn
+          </label>
+          <input
+            type="text"
+            id="meta-description"
+            placeholder="VD: Luyện 50 câu từ vựng, phát âm, trọng âm, đọc hiểu và viết lại câu."
+            class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="meta-time" class="block text-xs font-bold text-slate-700 mb-1">
+              Thời gian làm bài (phút)
+            </label>
+            <input
+              type="number"
+              id="meta-time"
+              value="45"
+              min="1"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+            />
+          </div>
+          <div>
+            <label for="meta-level" class="block text-xs font-bold text-slate-700 mb-1">
+              Trình độ (tùy chọn)
+            </label>
+            <input
+              type="text"
+              id="meta-level"
+              placeholder="VD: B1 - B2"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+            />
+          </div>
+        </div>
+
+        <!-- Khung JSON đề thi -->
+        <div class="space-y-2 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label for="exam-json-input" class="text-xs font-bold text-slate-700">
+              Nội dung JSON đề thi <span class="text-rose-500">*</span>
+            </label>
+            <div class="flex items-center gap-2">
+              <label for="upload-json-file" class="cursor-pointer px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors">
+                Tải file .json từ máy
+              </label>
+              <input type="file" id="upload-json-file" accept=".json,application/json" class="hidden" />
+              <button
+                type="button"
+                id="btn-format-json"
+                class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors"
+              >
+                Kiểm tra &amp; Định dạng JSON
+              </button>
+            </div>
+          </div>
+
+          <textarea
+            id="exam-json-input"
+            rows="12"
+            placeholder='{ "exam_title": "...", "time_limit_minutes": 45, "parts": [ ... ] }'
+            class="w-full px-3.5 py-3 rounded-xl border border-slate-300 font-mono text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+          ></textarea>
+          <div id="json-status" class="text-xs text-slate-500"></div>
+        </div>
+
+        <!-- Nút lưu & tạo bài kiểm tra -->
+        <div class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-end gap-3">
+          <button
+            type="button"
+            id="btn-save-only"
+            class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold transition-colors"
+          >
+            Lưu vào kho đề
+          </button>
+          <button
+            type="button"
+            id="btn-create-and-launch"
+            class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-md shadow-blue-600/20 transition-colors"
+          >
+            Tạo bài kiểm tra &amp; Mở trang Exam →
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- MODAL CHIA SẺ LINK CHO HỌC SINH -->
+  <div id="share-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-6 shadow-xl">
+      <div class="flex items-center gap-2 text-emerald-600 font-bold text-sm mb-1">
+        <span>✓ Đã lưu đề thi thành công lên Google Drive</span>
+      </div>
+      <h3 class="text-lg font-extrabold text-slate-900">Link bài kiểm tra dành cho học sinh</h3>
+      <p class="mt-1 text-xs sm:text-sm text-slate-600">
+        Gửi đường dẫn này qua Zalo, Classroom hoặc Google Sites để học sinh mở làm bài ngay:
+      </p>
+
+      <div class="mt-4 flex items-center gap-2">
+        <input
+          type="text"
+          id="share-link-input"
+          readonly
+          class="flex-1 px-3 py-2.5 rounded-xl border border-slate-300 bg-slate-50 text-xs font-mono text-slate-800"
+        />
+        <button
+          type="button"
+          id="btn-copy-share-link"
+          class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shrink-0 transition-colors"
+        >
+          Sao chép
+        </button>
+      </div>
+
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button
+          type="button"
+          id="btn-close-share-modal"
+          class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold"
+        >
+          Đóng
+        </button>
+        <a
+          id="btn-go-to-exam"
+          href="#"
+          class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm"
+        >
+          Chuyển đến trang Exam →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // URL Google Apps Script đã gắn cố định
+      const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbz8WdgUAQmavktBDqC78kt-Jr3SWCvF2TF0oSgF3lNf2QGmeuQVAFxjCvJcu04g0Q/exec';
+
+      const state = {
+        gasUrl: GAS_API_URL,
+        password: '',
+        catalog: [],
+        editingId: null,
+      };
+
+      // DOM
+      const loginScreenEl = document.getElementById('login-screen');
+      const dashboardScreenEl = document.getElementById('dashboard-screen');
+      const adminHeaderActionsEl = document.getElementById('admin-header-actions');
+      const loginFormEl = document.getElementById('login-form');
+      const inputAdminPasswordEl = document.getElementById('input-admin-password');
+      const btnLoginEl = document.getElementById('btn-login');
+      const btnLogoutEl = document.getElementById('btn-logout');
+
+      const examListContainerEl = document.getElementById('exam-list-container');
+      const btnNewExamEl = document.getElementById('btn-new-exam');
+      const editorHeadingEl = document.getElementById('editor-heading');
+      const editingBadgeEl = document.getElementById('editing-badge');
+
+      const metaIdEl = document.getElementById('meta-id');
+      const metaCategoryEl = document.getElementById('meta-category');
+      const metaTitleEl = document.getElementById('meta-title');
+      const metaDescriptionEl = document.getElementById('meta-description');
+      const metaTimeEl = document.getElementById('meta-time');
+      const metaLevelEl = document.getElementById('meta-level');
+      const examJsonInputEl = document.getElementById('exam-json-input');
+      const uploadJsonFileEl = document.getElementById('upload-json-file');
+      const btnFormatJsonEl = document.getElementById('btn-format-json');
+      const jsonStatusEl = document.getElementById('json-status');
+
+      const btnSaveOnlyEl = document.getElementById('btn-save-only');
+      const btnCreateAndLaunchEl = document.getElementById('btn-create-and-launch');
+
+      const shareModalEl = document.getElementById('share-modal');
+      const shareLinkInputEl = document.getElementById('share-link-input');
+      const btnCopyShareLinkEl = document.getElementById('btn-copy-share-link');
+      const btnCloseShareModalEl = document.getElementById('btn-close-share-modal');
+      const btnGoToExamEl = document.getElementById('btn-go-to-exam');
+
+      const toastContainerEl = document.getElementById('toast-container');
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(message, type = 'info') {
+        const colors = {
+          info: 'bg-slate-900 text-white border-slate-700',
+          success: 'bg-emerald-600 text-white border-emerald-500',
+          warning: 'bg-amber-500 text-white border-amber-400',
+          error: 'bg-rose-600 text-white border-rose-500',
+        };
+        const toast = document.createElement('div');
+        toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium transition-all duration-300 ${colors[type] || colors.info}`;
+        toast.textContent = message;
+        toastContainerEl.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 300);
+        }, 3500);
+      }
+
+      function slugify(text) {
+        return String(text || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '');
+      }
+
+      function buildStudentExamUrl(examId) {
+        const base = window.location.href.replace(/admin\.html.*$/i, 'exam.html');
+        return `${base}?id=${encodeURIComponent(examId)}`;
+      }
+
+      async function gasGet(params) {
+        const query = new URLSearchParams(params).toString();
+        const res = await fetch(`${state.gasUrl}?${query}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Lỗi từ Google Apps Script');
+        return json;
+      }
+
+      async function gasPost(bodyObj) {
+        const res = await fetch(state.gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(bodyObj),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error || 'Lỗi từ Google Apps Script');
+        return json;
+      }
+
+      // Đăng nhập chỉ bằng Mật khẩu
+      loginFormEl.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const password = inputAdminPasswordEl.value;
+        if (!password) return;
+
+        btnLoginEl.disabled = true;
+        btnLoginEl.textContent = 'Đang xác thực...';
+
+        try {
+          await gasPost({ action: 'login', password });
+          state.password = password;
+
+          loginScreenEl.classList.add('hidden');
+          dashboardScreenEl.classList.remove('hidden');
+          adminHeaderActionsEl.classList.remove('hidden');
+
+          showToast('Đăng nhập Admin thành công!', 'success');
+          await loadCatalogFromDrive();
+        } catch (err) {
+          showToast(`Đăng nhập thất bại: ${err.message}`, 'error');
+        } finally {
+          btnLoginEl.disabled = false;
+          btnLoginEl.textContent = 'Đăng nhập vào hệ thống';
+        }
+      });
+
+      btnLogoutEl.addEventListener('click', () => {
+        state.password = '';
+        dashboardScreenEl.classList.add('hidden');
+        adminHeaderActionsEl.classList.add('hidden');
+        loginScreenEl.classList.remove('hidden');
+        inputAdminPasswordEl.value = '';
+        inputAdminPasswordEl.focus();
+      });
+
+      // Tải danh sách đề
+      async function loadCatalogFromDrive() {
+        examListContainerEl.innerHTML = '<div class="text-xs text-slate-500 py-4 text-center">Đang tải danh sách đề...</div>';
+        try {
+          const res = await gasGet({ action: 'catalog' });
+          state.catalog = Array.isArray(res.data) ? res.data : [];
+          renderExamList();
+        } catch (err) {
+          examListContainerEl.innerHTML = `<div class="text-xs text-rose-600 p-3 rounded-xl bg-rose-50">Lỗi tải danh sách: ${escapeHtml(err.message)}</div>`;
+        }
+      }
+
+      function renderExamList() {
+        if (state.catalog.length === 0) {
+          examListContainerEl.innerHTML = `
+            <div class="text-center py-8 px-4 rounded-xl border border-dashed border-slate-300 text-xs text-slate-500">
+              Chưa có đề thi nào trên Google Drive. Hãy thêm đề mới ở khung bên phải.
+            </div>
+          `;
+          return;
+        }
+
+        examListContainerEl.innerHTML = state.catalog
+          .map((item) => {
+            const studentUrl = buildStudentExamUrl(item.id);
+            return `
+              <div class="p-4 rounded-xl border border-slate-200 hover:border-blue-300 bg-slate-50/50 space-y-2.5">
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <span class="inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-blue-700 border border-blue-200 mb-1">
+                      ${escapeHtml(item.category)}
+                    </span>
+                    <h3 class="text-sm font-bold text-slate-900 leading-snug">${escapeHtml(item.title)}</h3>
+                    <div class="text-[11px] text-slate-500 font-mono mt-0.5">ID: ${escapeHtml(item.id)} • ${item.question_count} câu • ${item.time_limit_minutes} phút</div>
+                  </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    class="btn-edit-exam px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50 text-xs font-semibold text-slate-700"
+                    data-id="${escapeHtml(item.id)}"
+                  >
+                    Sửa đề
+                  </button>
+                  <button
+                    type="button"
+                    class="btn-copy-link px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white"
+                    data-url="${escapeHtml(studentUrl)}"
+                  >
+                    Copy link học sinh
+                  </button>
+                  <a
+                    href="${escapeHtml(studentUrl)}"
+                    target="_blank"
+                    class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold"
+                  >
+                    Mở Exam ↗
+                  </a>
+                  <button
+                    type="button"
+                    class="btn-delete-exam px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold ml-auto"
+                    data-id="${escapeHtml(item.id)}"
+                  >
+                    Xóa
+                  </button>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        examListContainerEl.querySelectorAll('.btn-edit-exam').forEach((btn) => {
+          btn.addEventListener('click', () => loadExamForEdit(btn.getAttribute('data-id')));
+        });
+
+        examListContainerEl.querySelectorAll('.btn-copy-link').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            const url = btn.getAttribute('data-url');
+            try {
+              await navigator.clipboard.writeText(url);
+              showToast('Đã sao chép link bài kiểm tra!', 'success');
+            } catch {
+              showToast('Không thể tự sao chép, hãy mở đề để lấy link.', 'warning');
+            }
+          });
+        });
+
+        examListContainerEl.querySelectorAll('.btn-delete-exam').forEach((btn) => {
+          btn.addEventListener('click', () => deleteExam(btn.getAttribute('data-id')));
+        });
+      }
+
+      async function loadExamForEdit(examId) {
+        const meta = state.catalog.find((i) => i.id === examId);
+        if (!meta) return;
+
+        showToast(`Đang tải nội dung đề "${examId}"...`, 'info');
+        try {
+          const res = await gasGet({ action: 'get', id: examId });
+          state.editingId = examId;
+          editorHeadingEl.textContent = `Cập nhật đề: ${meta.title}`;
+          editingBadgeEl.classList.remove('hidden');
+
+          metaIdEl.value = meta.id;
+          metaCategoryEl.value = meta.category || 'Từ vựng theo chủ đề';
+          metaTitleEl.value = meta.title || '';
+          metaDescriptionEl.value = meta.description || '';
+          metaTimeEl.value = meta.time_limit_minutes || 45;
+          metaLevelEl.value = meta.level || '';
+          examJsonInputEl.value = JSON.stringify(res.data, null, 2);
+          validateExamJson();
+        } catch (err) {
+          showToast(`Không tải được đề: ${err.message}`, 'error');
+        }
+      }
+
+      async function deleteExam(examId) {
+        try {
+          const res = await gasPost({
+            action: 'delete',
+            password: state.password,
+            id: examId,
+          });
+          state.catalog = res.catalog || [];
+          renderExamList();
+          if (state.editingId === examId) {
+            resetEditor();
+          }
+          showToast(`Đã xóa đề "${examId}".`, 'success');
+        } catch (err) {
+          showToast(`Lỗi khi xóa: ${err.message}`, 'error');
+        }
+      }
+
+      function resetEditor() {
+        state.editingId = null;
+        editorHeadingEl.textContent = 'Thêm đề thi mới';
+        editingBadgeEl.classList.add('hidden');
+        metaIdEl.value = '';
+        metaIdEl.dataset.manual = '';
+        metaTitleEl.value = '';
+        metaDescriptionEl.value = '';
+        metaTimeEl.value = '45';
+        metaLevelEl.value = '';
+        examJsonInputEl.value = '';
+        jsonStatusEl.textContent = '';
+      }
+
+      btnNewExamEl.addEventListener('click', resetEditor);
+
+      metaTitleEl.addEventListener('input', () => {
+        if (!state.editingId && !metaIdEl.dataset.manual) {
+          metaIdEl.value = slugify(metaTitleEl.value).slice(0, 40);
+        }
+      });
+      metaIdEl.addEventListener('input', () => {
+        metaIdEl.dataset.manual = metaIdEl.value.trim() ? '1' : '';
+      });
+
+      uploadJsonFileEl.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          examJsonInputEl.value = String(reader.result || '');
+          const parsed = validateExamJson();
+          if (parsed) {
+            if (!metaTitleEl.value.trim() && parsed.exam_title) {
+              metaTitleEl.value = parsed.exam_title;
+              if (!metaIdEl.value.trim()) {
+                metaIdEl.value = slugify(parsed.exam_title).slice(0, 40);
+              }
+            }
+            if (parsed.time_limit_minutes) {
+              metaTimeEl.value = parsed.time_limit_minutes;
+            }
+          }
+        };
+        reader.readAsText(file, 'UTF-8');
+        e.target.value = '';
+      });
+
+      function validateExamJson() {
+        const raw = examJsonInputEl.value.trim();
+        if (!raw) {
+          jsonStatusEl.textContent = '';
+          return null;
+        }
+        try {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed.parts) || parsed.parts.length === 0) {
+            throw new Error('Thiếu mảng "parts".');
+          }
+          let totalQ = 0;
+          parsed.parts.forEach((p) => {
+            if (Array.isArray(p.questions)) totalQ += p.questions.length;
+          });
+          if (totalQ === 0) throw new Error('Không có câu hỏi nào.');
+
+          jsonStatusEl.className = 'text-xs font-semibold text-emerald-600';
+          jsonStatusEl.textContent = `✓ JSON hợp lệ: ${parsed.parts.length} phần, tổng ${totalQ} câu hỏi.`;
+          return parsed;
+        } catch (err) {
+          jsonStatusEl.className = 'text-xs font-semibold text-rose-600';
+          jsonStatusEl.textContent = `✗ Lỗi JSON: ${err.message}`;
+          return null;
+        }
+      }
+
+      btnFormatJsonEl.addEventListener('click', () => {
+        const parsed = validateExamJson();
+        if (parsed) {
+          examJsonInputEl.value = JSON.stringify(parsed, null, 2);
+          showToast('JSON hợp lệ và đã được định dạng chuẩn!', 'success');
+        }
+      });
+
+      examJsonInputEl.addEventListener('input', validateExamJson);
+
+      async function saveExam(openModalAfterSave) {
+        const id = slugify(metaIdEl.value.trim());
+        const title = metaTitleEl.value.trim();
+        const parsed = validateExamJson();
+
+        if (!id) {
+          showToast('Vui lòng nhập Mã đề (chỉ gồm chữ không dấu, số, gạch ngang).', 'warning');
+          metaIdEl.focus();
+          return;
+        }
+        if (!title) {
+          showToast('Vui lòng nhập Tiêu đề bài kiểm tra.', 'warning');
+          metaTitleEl.focus();
+          return;
+        }
+        if (!parsed) {
+          showToast('Nội dung JSON đề thi chưa hợp lệ.', 'error');
+          examJsonInputEl.focus();
+          return;
+        }
+
+        let questionCount = 0;
+        parsed.parts.forEach((p) => {
+          if (Array.isArray(p.questions)) questionCount += p.questions.length;
+        });
+
+        parsed.exam_title = title;
+        parsed.time_limit_minutes = Number(metaTimeEl.value) || 45;
+
+        const targetBtn = openModalAfterSave ? btnCreateAndLaunchEl : btnSaveOnlyEl;
+        const originalText = targetBtn.textContent;
+        targetBtn.disabled = true;
+        targetBtn.textContent = 'Đang lưu lên Google Drive...';
+
+        try {
+          const res = await gasPost({
+            action: 'save',
+            password: state.password,
+            meta: {
+              id,
+              category: metaCategoryEl.value,
+              title,
+              description: metaDescriptionEl.value.trim() || `Bài kiểm tra ${questionCount} câu hỏi.`,
+              time_limit_minutes: parsed.time_limit_minutes,
+              question_count: questionCount,
+              level: metaLevelEl.value.trim(),
+            },
+            exam: parsed,
+          });
+
+          state.catalog = res.catalog || [];
+          state.editingId = res.id;
+          renderExamList();
+
+          if (openModalAfterSave) {
+            const studentUrl = buildStudentExamUrl(res.id);
+            shareLinkInputEl.value = studentUrl;
+            btnGoToExamEl.href = studentUrl;
+            shareModalEl.classList.remove('hidden');
+          } else {
+            showToast('Đã lưu đề thi vào kho Google Drive!', 'success');
+          }
+        } catch (err) {
+          showToast(`Lưu thất bại: ${err.message}`, 'error');
+        } finally {
+          targetBtn.disabled = false;
+          targetBtn.textContent = originalText;
+        }
+      }
+
+      btnSaveOnlyEl.addEventListener('click', () => saveExam(false));
+      btnCreateAndLaunchEl.addEventListener('click', () => saveExam(true));
+
+      btnCopyShareLinkEl.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(shareLinkInputEl.value);
+          showToast('Đã sao chép link gửi học sinh!', 'success');
+        } catch {
+          shareLinkInputEl.select();
+        }
+      });
+
+      btnCloseShareModalEl.addEventListener('click', () => {
+        shareModalEl.classList.add('hidden');
+      });
+    })();
+  </script>
+</body>
+</html>
