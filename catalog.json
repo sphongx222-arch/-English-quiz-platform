@@ -1,0 +1,12 @@
+[
+  {
+    "id": "vocab-01",
+    "category": "Từ vựng theo chủ đề",
+    "title": "Unit 1: Education & Lifelong Learning",
+    "description": "Luyện 50 câu từ vựng, phát âm, trọng âm, đọc hiểu và viết lại câu chủ đề Giáo dục.",
+    "time_limit_minutes": 45,
+    "question_count": 50,
+    "level": "B1 - B2",
+    "file": "./data/vocab-topic-1.json"
+  }
+]
