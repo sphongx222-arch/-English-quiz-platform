@@ -1,0 +1,221 @@
+{
+  "exam_title": "Unit 1: Education & Lifelong Learning (50 câu)",
+  "time_limit_minutes": 45,
+  "parts": [
+    {
+      "part_id": 1,
+      "part_name": "Part 1: Pronunciation",
+      "instruction": "Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation.",
+      "questions": [
+        {
+          "id": 1,
+          "type": "pronunciation",
+          "question_text": "Choose the word whose underlined part is pronounced differently:",
+          "options": [
+            { "label": "A", "word": "scholarship", "underline": "ch", "ipa": "/ˈskɒləʃɪp/" },
+            { "label": "B", "word": "chemistry", "underline": "ch", "ipa": "/ˈkemɪstri/" },
+            { "label": "C", "word": "achieve", "underline": "ch", "ipa": "/əˈtʃiːv/" },
+            { "label": "D", "word": "architecture", "underline": "ch", "ipa": "/ˈɑːkɪtektʃə(r)/" }
+          ],
+          "correct_answer": "C",
+          "explanation": "Đáp án C: \"ch\" phát âm là /tʃ/. Các đáp án A, B, D có \"ch\" phát âm là /k/."
+        },
+        {
+          "id": 2,
+          "type": "pronunciation",
+          "question_text": "Choose the word whose underlined part is pronounced differently:",
+          "options": [
+            { "label": "A", "word": "enrolled", "underline": "ed", "ipa": "/ɪnˈrəʊld/" },
+            { "label": "B", "word": "graduated", "underline": "ed", "ipa": "/ˈɡrædʒueɪtɪd/" },
+            { "label": "C", "word": "studied", "underline": "ed", "ipa": "/ˈstʌdid/" },
+            { "label": "D", "word": "learned", "underline": "ed", "ipa": "/lɜːnd/" }
+          ],
+          "correct_answer": "B",
+          "explanation": "Đáp án B: đuôi \"-ed\" sau âm /t/ được phát âm là /ɪd/. Các đáp án còn lại phát âm là /d/."
+        },
+        {
+          "id": 3,
+          "type": "pronunciation",
+          "question_text": "Choose the word whose underlined part is pronounced differently:",
+          "options": [
+            { "label": "A", "word": "diploma", "underline": "i", "ipa": "/dɪˈpləʊmə/" },
+            { "label": "B", "word": "certificate", "underline": "i", "ipa": "/səˈtɪfɪkət/" },
+            { "label": "C", "word": "discipline", "underline": "i", "ipa": "/ˈdɪsəplɪn/" },
+            { "label": "D", "word": "library", "underline": "i", "ipa": "/ˈlaɪbrəri/" }
+          ],
+          "correct_answer": "D",
+          "explanation": "Đáp án D: \"i\" phát âm là /aɪ/. Các đáp án A, B, C có \"i\" (ở âm tiết gạch chân đầu tiên) phát âm là /ɪ/."
+        },
+        {
+          "id": 4,
+          "type": "pronunciation",
+          "question_text": "Choose the word whose underlined part is pronounced differently:",
+          "options": [
+            { "label": "A", "word": "headmaster", "underline": "ea", "ipa": "/ˌhedˈmɑːstə(r)/" },
+            { "label": "B", "word": "deadline", "underline": "ea", "ipa": "/ˈdedlaɪn/" },
+            { "label": "C", "word": "measure", "underline": "ea", "ipa": "/ˈmeʒə(r)/" },
+            { "label": "D", "word": "leader", "underline": "ea", "ipa": "/ˈliːdə(r)/" }
+          ],
+          "correct_answer": "D",
+          "explanation": "Đáp án D: \"ea\" phát âm là /iː/. Các đáp án A, B, C có \"ea\" phát âm là /e/."
+        },
+        {
+          "id": 5,
+          "type": "pronunciation",
+          "question_text": "Choose the word whose underlined part is pronounced differently:",
+          "options": [
+            { "label": "A", "word": "theory", "underline": "th", "ipa": "/ˈθɪəri/" },
+            { "label": "B", "word": "thesis", "underline": "th", "ipa": "/ˈθiːsɪs/" },
+            { "label": "C", "word": "method", "underline": "th", "ipa": "/ˈmeθəd/" },
+            { "label": "D", "word": "further", "underline": "th", "ipa": "/ˈfɜːðə(r)/" }
+          ],
+          "correct_answer": "D",
+          "explanation": "Đáp án D: \"th\" phát âm là /ð/ (âm hữu thanh). Các đáp án A, B, C phát âm là /θ/ (âm vô thanh)."
+        }
+      ]
+    },
+    {
+      "part_id": 2,
+      "part_name": "Part 2: Word Stress",
+      "instruction": "Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of primary stress.",
+      "questions": [
+        {
+          "id": 6,
+          "type": "stress",
+          "question_text": "Choose the word that has a different primary stress position:",
+          "options": [
+            { "label": "A", "word": "academic", "ipa": "/ˌækəˈdemɪk/" },
+            { "label": "B", "word": "certificate", "ipa": "/səˈtɪfɪkət/" },
+            { "label": "C", "word": "graduation", "ipa": "/ˌɡrædʒuˈeɪʃn/" },
+            { "label": "D", "word": "engineering", "ipa": "/ˌendʒɪˈnɪərɪŋ/" }
+          ],
+          "correct_answer": "B",
+          "explanation": "Đáp án B trọng âm rơi vào âm tiết thứ 2 (/səˈtɪfɪkət/). Các từ A, C, D rơi vào âm tiết thứ 3."
+        },
+        {
+          "id": 7,
+          "type": "stress",
+          "question_text": "Choose the word that has a different primary stress position:",
+          "options": [
+            { "label": "A", "word": "scholarship", "ipa": "/ˈskɒləʃɪp/" },
+            { "label": "B", "word": "syllabus", "ipa": "/ˈsɪləbəs/" },
+            { "label": "C", "word": "discipline", "ipa": "/ˈdɪsəplɪn/" },
+            { "label": "D", "word": "tuition", "ipa": "/tjuˈɪʃn/" }
+          ],
+          "correct_answer": "D",
+          "explanation": "Đáp án D trọng âm rơi vào âm tiết thứ 2 (/tjuˈɪʃn/). Các từ còn lại rơi vào âm tiết thứ 1."
+        },
+        {
+          "id": 8,
+          "type": "stress",
+          "question_text": "Choose the word that has a different primary stress position:",
+          "options": [
+            { "label": "A", "word": "attend", "ipa": "/əˈtend/" },
+            { "label": "B", "word": "enroll", "ipa": "/ɪnˈrəʊl/" },
+            { "label": "C", "word": "campus", "ipa": "/ˈkæmpəs/" },
+            { "label": "D", "word": "comply", "ipa": "/kəmˈplaɪ/" }
+          ],
+          "correct_answer": "C",
+          "explanation": "Đáp án C là danh từ 2 âm tiết có trọng âm rơi vào âm tiết thứ 1 (/ˈkæmpəs/). Các động từ A, B, D rơi vào âm tiết thứ 2."
+        },
+        {
+          "id": 9,
+          "type": "stress",
+          "question_text": "Choose the word that has a different primary stress position:",
+          "options": [
+            { "label": "A", "word": "curriculum", "ipa": "/kəˈrɪkjələm/" },
+            { "label": "B", "word": "semester", "ipa": "/sɪˈmestə(r)/" },
+            { "label": "C", "word": "internship", "ipa": "/ˈɪntɜːnʃɪp/" },
+            { "label": "D", "word": "proficiency", "ipa": "/prəˈfɪʃnsi/" }
+          ],
+          "correct_answer": "C",
+          "explanation": "Đáp án C trọng âm rơi vào âm tiết thứ 1 (/ˈɪntɜːnʃɪp/). Các từ còn lại rơi vào âm tiết thứ 2."
+        },
+        {
+          "id": 10,
+          "type": "stress",
+          "question_text": "Choose the word that has a different primary stress position:",
+          "options": [
+            { "label": "A", "word": "motivate", "ipa": "/ˈməʊtɪveɪt/" },
+            { "label": "B", "word": "educate", "ipa": "/ˈedʒukeɪt/" },
+            { "label": "C", "word": "qualify", "ipa": "/ˈkwɒlɪfaɪ/" },
+            { "label": "D", "word": "entertain", "ipa": "/ˌentəˈteɪn/" }
+          ],
+          "correct_answer": "D",
+          "explanation": "Đáp án D trọng âm rơi vào âm tiết thứ 3 (/ˌentəˈteɪn/). Các động từ đuôi -ate, -fy (A, B, C) có trọng âm rơi vào âm tiết thứ 1."
+        }
+      ]
+    },
+    {
+      "part_id": 3,
+      "part_name": "Part 3: Vocabulary & Collocations",
+      "instruction": "Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.",
+      "questions": [
+        {
+          "id": 11,
+          "type": "multiple_choice",
+          "question_text": "She decided to ______ a gap year before enrolling in university to gain practical work experience.",
+          "options": [
+            { "label": "A", "text": "make" },
+            { "label": "B", "text": "take" },
+            { "label": "C", "text": "do" },
+            { "label": "D", "text": "give" }
+          ],
+          "correct_answer": "B",
+          "explanation": "Collocation: \"take a gap year\" = nghỉ một năm chuyển tiếp trước khi vào đại học hoặc đi làm."
+        },
+        {
+          "id": 12,
+          "type": "multiple_choice",
+          "question_text": "After graduating from high school, many students prefer ______ training to learn a specific trade quickly.",
+          "options": [
+            { "label": "A", "text": "vocational" },
+            { "label": "B", "text": "theoretical" },
+            { "label": "C", "text": "primary" },
+            { "label": "D", "text": "compulsory" }
+          ],
+          "correct_answer": "A",
+          "explanation": "Cụm từ \"vocational training\" = đào tạo nghề, học nghề thực hành."
+        },
+        {
+          "id": 13,
+          "type": "multiple_choice",
+          "question_text": "If you want to pass the final exam, you need to ______ close attention to the teacher's instructions.",
+          "options": [
+            { "label": "A", "text": "keep" },
+            { "label": "B", "text": "pay" },
+            { "label": "C", "text": "bring" },
+            { "label": "D", "text": "hold" }
+          ],
+          "correct_answer": "B",
+          "explanation": "Collocation: \"pay attention to\" = chú ý đến."
+        },
+        {
+          "id": 14,
+          "type": "multiple_choice",
+          "question_text": "David had to ______ of college in his second year because he could no longer afford the tuition fees.",
+          "options": [
+            { "label": "A", "text": "drop out" },
+            { "label": "B", "text": "look up" },
+            { "label": "C", "text": "put off" },
+            { "label": "D", "text": "carry on" }
+          ],
+          "correct_answer": "A",
+          "explanation": "Cụm động từ \"drop out of\" = bỏ học giữa chừng."
+        },
+        {
+          "id": 15,
+          "type": "multiple_choice",
+          "question_text": "Before moving to London, Maria spent two months trying to ______ her English speaking skills.",
+          "options": [
+            { "label": "A", "text": "brush up on" },
+            { "label": "B", "text": "catch up with" },
+            { "label": "C", "text": "get away with" },
+            { "label": "D", "text": "look down on" }
+          ],
+          "correct_answer": "A",
+          "explanation": "\"brush up on\" = ôn lại, trau dồi lại kiến thức hoặc kỹ năng đã học."
+        },
+        {
+          "id": 16,
+          "type": "multiple_choice
