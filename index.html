@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EngPrep — Luyện Thi Tiếng Anh Theo Chủ Đề Từ Vựng</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+    }
+    .exam-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .exam-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px -10px rgba(37, 99, 235, 0.16);
+      border-color: #93c5fd;
+    }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 antialiased">
+
+  <!-- Thanh điều hướng -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-brand-600/20 group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <span class="text-lg font-extrabold tracking-tight text-slate-900 block leading-none">EngPrep</span>
+          <span class="text-xs font-medium text-slate-500">Luyện thi Tiếng Anh trực tuyến</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-3">
+        <a
+          href="exam.html?mode=custom"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white text-sm font-semibold shadow-sm shadow-brand-600/25 transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>+ Tự nạp đề JSON</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner giới thiệu -->
+  <section class="bg-gradient-to-br from-slate-900 via-brand-900 to-indigo-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-semibold text-blue-100 mb-4">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          Cấu trúc chuẩn 50 câu • 5 dạng bài • Phát âm chuẩn Anh - Anh
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-tight">
+          Hệ thống luyện đề Tiếng Anh theo chuyên đề
+        </h1>
+        <p class="mt-4 text-base sm:text-lg text-blue-100/90 leading-relaxed">
+          Rèn luyện toàn diện 5 kỹ năng trọng tâm: Phát âm, Trọng âm, Trắc nghiệm từ vựng &amp; Collocations, Đọc hiểu nhận định và Viết lại câu. Chấm điểm tức thì theo thang 10, xem giải thích IPA chi tiết và xuất phiếu bài làm PDF chuẩn A4.
+        </p>
+
+        <div class="mt-7 grid grid-cols-2 sm:grid-cols-4 gap-3 text-left">
+          <div class="rounded-xl bg-white/10 border border-white/10 px-4 py-3">
+            <div class="text-xl font-bold text-white" id="stat-total-exams">--</div>
+            <div class="text-xs text-blue-200 mt-0.5">Bộ đề khả dụng</div>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/10 px-4 py-3">
+            <div class="text-xl font-bold text-white">50 câu</div>
+            <div class="text-xs text-blue-200 mt-0.5">Chuẩn mỗi đề thi</div>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/10 px-4 py-3">
+            <div class="text-xl font-bold text-white">5 phần</div>
+            <div class="text-xs text-blue-200 mt-0.5">Phát âm đến Viết lại câu</div>
+          </div>
+          <div class="rounded-xl bg-white/10 border border-white/10 px-4 py-3">
+            <div class="text-xl font-bold text-white">Audio + PDF</div>
+            <div class="text-xs text-blue-200 mt-0.5">Luyện nghe &amp; lưu kết quả</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Nội dung chính -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+
+    <!-- Thanh bộ lọc chuyên đề & tìm kiếm -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm mb-8">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Nút lọc chuyên đề -->
+        <div class="flex flex-wrap items-center gap-2" id="category-filters" role="tablist" aria-label="Bộ lọc chuyên đề">
+          <!-- Render động qua JS -->
+        </div>
+
+        <!-- Ô tìm kiếm nhanh -->
+        <div class="relative w-full lg:w-80">
+          <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+          </svg>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Tìm chủ đề, từ khóa bài thi..."
+            class="w-full pl-10 pr-9 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/30 focus:border-brand-500 transition"
+          />
+          <button
+            type="button"
+            id="clear-search-btn"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 rounded-md"
+            title="Xóa tìm kiếm"
+            aria-label="Xóa tìm kiếm"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dòng trạng thái kết quả -->
+      <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <div id="result-summary">Đang tải danh sách bộ đề từ <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">./data/catalog.json</code>...</div>
+        <div class="flex items-center gap-2">
+          <label for="local-catalog-input" class="cursor-pointer inline-flex items-center gap-1.5 text-brand-600 hover:text-brand-700 font-medium">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            <span>Tải file catalog.json từ máy</span>
+          </label>
+          <input type="file" id="local-catalog-input" accept=".json,application/json" class="hidden" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Trạng thái đang tải -->
+    <div id="loading-state" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 animate-pulse">
+        <div class="h-5 w-32 bg-slate-200 rounded-full mb-4"></div>
+        <div class="h-6 w-3/4 bg-slate-200 rounded mb-3"></div>
+        <div class="h-4 w-full bg-slate-100 rounded mb-2"></div>
+        <div class="h-4 w-5/6 bg-slate-100 rounded mb-6"></div>
+        <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+          <div class="h-5 w-28 bg-slate-200 rounded"></div>
+          <div class="h-10 w-24 bg-slate-200 rounded-xl"></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 animate-pulse">
+        <div class="h-5 w-28 bg-slate-200 rounded-full mb-4"></div>
+        <div class="h-6 w-4/5 bg-slate-200 rounded mb-3"></div>
+        <div class="h-4 w-full bg-slate-100 rounded mb-2"></div>
+        <div class="h-4 w-2/3 bg-slate-100 rounded mb-6"></div>
+        <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+          <div class="h-5 w-28 bg-slate-200 rounded"></div>
+          <div class="h-10 w-24 bg-slate-200 rounded-xl"></div>
+        </div>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 animate-pulse hidden lg:block">
+        <div class="h-5 w-36 bg-slate-200 rounded-full mb-4"></div>
+        <div class="h-6 w-3/4 bg-slate-200 rounded mb-3"></div>
+        <div class="h-4 w-full bg-slate-100 rounded mb-2"></div>
+        <div class="h-4 w-4/5 bg-slate-100 rounded mb-6"></div>
+        <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+          <div class="h-5 w-28 bg-slate-200 rounded"></div>
+          <div class="h-10 w-24 bg-slate-200 rounded-xl"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Thông báo lỗi tải catalog.json (ví dụ mở trực tiếp qua file://) -->
+    <div id="error-state" class="hidden bg-white rounded-2xl border border-amber-200 p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row items-start gap-4">
+        <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+          </svg>
+        </div>
+        <div class="flex-1">
+          <h2 class="text-lg font-bold text-slate-900">Không thể tự động đọc file <code class="font-mono text-base bg-slate-100 px-1.5 py-0.5 rounded">./data/catalog.json</code></h2>
+          <p id="error-detail" class="mt-2 text-sm text-slate-600 leading-relaxed">
+            Trình duyệt thường chặn lệnh <code class="font-mono bg-slate-100 px-1 rounded">fetch()</code> khi mở trực tiếp file HTML từ ổ cứng (<code class="font-mono bg-slate-100 px-1 rounded">file://</code>) hoặc file <code class="font-mono bg-slate-100 px-1 rounded">./data/catalog.json</code> chưa được tạo.
+          </p>
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <a
+              href="exam.html?mode=custom"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-colors"
+            >
+              <span>+ Tự nạp đề JSON ngay</span>
+            </a>
+            <button
+              type="button"
+              id="btn-pick-local-catalog"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-semibold transition-colors"
+            >
+              <span>Chọn file catalog.json từ máy</span>
+            </button>
+            <button
+              type="button"
+              id="btn-retry-fetch"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold transition-colors"
+            >
+              <span>Thử tải lại</span>
+            </button>
+          </div>
+          <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+            <span class="font-semibold text-slate-700">Mẹo chạy cục bộ có server:</span> Mở thư mục dự án bằng VS Code Live Server hoặc chạy lệnh <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200">python3 -m http.server 8000</code> rồi truy cập <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200">http://localhost:8000</code>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trạng thái không có kết quả khớp bộ lọc -->
+    <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-4">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-base font-bold text-slate-900">Không tìm thấy bài thi phù hợp</h3>
+      <p class="mt-1.5 text-sm text-slate-500">Thử chọn chuyên đề khác hoặc xóa từ khóa tìm kiếm hiện tại.</p>
+      <button
+        type="button"
+        id="btn-reset-filters"
+        class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-sm font-semibold transition-colors"
+      >
+        Đặt lại bộ lọc
+      </button>
+    </div>
+
+    <!-- Danh sách thẻ bài thi -->
+    <section id="exam-grid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-label="Danh sách bài thi">
+      <!-- Render động qua JS -->
+    </section>
+  </main>
+
+  <!-- Chân trang -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>
+        <span class="font-semibold text-slate-700">EngPrep EdTech Platform</span> — Luyện thi Tiếng Anh trắc nghiệm 50 câu chuẩn hóa.
+      </div>
+      <div class="flex items-center gap-4">
+        <span>Nguồn dữ liệu: <code class="font-mono text-slate-600">./data/catalog.json</code></span>
+        <a href="exam.html?mode=custom" class="text-brand-600 hover:text-brand-700 font-semibold">Tự nạp đề JSON →</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const CATALOG_URL = './data/catalog.json';
+
+      // 3 chuyên đề cốt lõi theo yêu cầu kỹ thuật
+      const CORE_CATEGORIES = [
+        'Tất cả',
+        'Từ vựng theo chủ đề',
+        'Ngữ pháp',
+        'Đề tổng hợp',
+      ];
+
+      // Màu sắc badge cho từng chuyên đề
+      const CATEGORY_STYLES = {
+        'Từ vựng theo chủ đề': {
+          badge: 'bg-blue-50 text-blue-700 border-blue-200',
+          dot: 'bg-blue-500',
+        },
+        'Ngữ pháp': {
+          badge: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+          dot: 'bg-emerald-500',
+        },
+        'Đề tổng hợp': {
+          badge: 'bg-purple-50 text-purple-700 border-purple-200',
+          dot: 'bg-purple-500',
+        },
+      };
+
+      const state = {
+        allExams: [],
+        activeCategory: 'Tất cả',
+        searchQuery: '',
+        sourceLabel: CATALOG_URL,
+      };
+
+      // DOM elements
+      const categoryFiltersEl = document.getElementById('category-filters');
+      const searchInputEl = document.getElementById('search-input');
+      const clearSearchBtnEl = document.getElementById('clear-search-btn');
+      const resultSummaryEl = document.getElementById('result-summary');
+      const statTotalExamsEl = document.getElementById('stat-total-exams');
+      const loadingStateEl = document.getElementById('loading-state');
+      const errorStateEl = document.getElementById('error-state');
+      const errorDetailEl = document.getElementById('error-detail');
+      const emptyStateEl = document.getElementById('empty-state');
+      const examGridEl = document.getElementById('exam-grid');
+      const localCatalogInputEl = document.getElementById('local-catalog-input');
+      const btnPickLocalCatalogEl = document.getElementById('btn-pick-local-catalog');
+      const btnRetryFetchEl = document.getElementById('btn-retry-fetch');
+      const btnResetFiltersEl = document.getElementById('btn-reset-filters');
+
+      function escapeHtml(str) {
+        if (str === null || str === undefined) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function normalizeText(str) {
+        return String(str || '')
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .trim();
+      }
+
+      // Chuẩn hóa từng mục bài thi từ catalog.json để tương thích nhiều biến thể key
+      function normalizeCatalogItem(raw, index) {
+        const category =
+          raw.category ||
+          raw.topic_group ||
+          raw.section ||
+          'Từ vựng theo chủ đề';
+
+        const title =
+          raw.title ||
+          raw.exam_title ||
+          raw.name ||
+          `Đề luyện thi số ${index + 1}`;
+
+        const description =
+          raw.description ||
+          raw.short_description ||
+          raw.summary ||
+          'Bộ đề luyện tập 50 câu hỏi gồm 5 phần: Phát âm, Trọng âm, Từ vựng, Đọc hiểu và Viết lại câu.';
+
+        const timeMinutes = Number(
+          raw.time_limit_minutes || raw.duration || raw.time || 45
+        );
+
+        const questionCount = Number(
+          raw.question_count || raw.total_questions || raw.questions || 50
+        );
+
+        const filePath =
+          raw.file || raw.path || raw.json_file || raw.url || '';
+
+        const level = raw.level || raw.difficulty || '';
+
+        return {
+          id: raw.id || `exam-${index + 1}`,
+          category: String(category).trim(),
+          title: String(title).trim(),
+          description: String(description).trim(),
+          time_limit_minutes: Number.isFinite(timeMinutes) && timeMinutes > 0 ? timeMinutes : 45,
+          question_count: Number.isFinite(questionCount) && questionCount > 0 ? questionCount : 50,
+          file: String(filePath).trim(),
+          level: String(level).trim(),
+        };
+      }
+
+      function extractExamList(data) {
+        if (Array.isArray(data)) return data;
+        if (data && Array.isArray(data.exams)) return data.exams;
+        if (data && Array.isArray(data.catalog)) return data.catalog;
+        if (data && Array.isArray(data.items)) return data.items;
+        return null;
+      }
+
+      function getAvailableCategories() {
+        const categories = [...CORE_CATEGORIES];
+        state.allExams.forEach((exam) => {
+          if (exam.category && !categories.includes(exam.category)) {
+            categories.push(exam.category);
+          }
+        });
+        return categories;
+      }
+
+      function countByCategory(categoryName) {
+        if (categoryName === 'Tất cả') return state.allExams.length;
+        return state.allExams.filter((item) => item.category === categoryName).length;
+      }
+
+      function renderCategoryFilters() {
+        const categories = getAvailableCategories();
+        categoryFiltersEl.innerHTML = categories
+          .map((cat) => {
+            const isActive = state.activeCategory === cat;
+            const count = countByCategory(cat);
+            const activeClasses = isActive
+              ? 'bg-brand-600 text-white border-brand-600 shadow-sm shadow-brand-600/20'
+              : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50 hover:border-slate-300';
+            const badgeClasses = isActive
+              ? 'bg-white/20 text-white'
+              : 'bg-slate-100 text-slate-600';
+
+            return `
+              <button
+                type="button"
+                role="tab"
+                aria-selected="${isActive ? 'true' : 'false'}"
+                data-category="${escapeHtml(cat)}"
+                class="category-btn inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-sm font-semibold transition-all ${activeClasses}"
+              >
+                <span>${escapeHtml(cat)}</span>
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold ${badgeClasses}">${count}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        categoryFiltersEl.querySelectorAll('.category-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.activeCategory = btn.getAttribute('data-category') || 'Tất cả';
+            renderCategoryFilters();
+            renderExamGrid();
+          });
+        });
+      }
+
+      function getFilteredExams() {
+        const query = normalizeText(state.searchQuery);
+        return state.allExams.filter((exam) => {
+          const matchesCategory =
+            state.activeCategory === 'Tất cả' || exam.category === state.activeCategory;
+          if (!matchesCategory) return false;
+          if (!query) return true;
+
+          const haystack = normalizeText(
+            `${exam.title} ${exam.category} ${exam.description} ${exam.level}`
+          );
+          return haystack.includes(query);
+        });
+      }
+
+      function getCategoryStyle(category) {
+        return (
+          CATEGORY_STYLES[category] || {
+            badge: 'bg-slate-100 text-slate-700 border-slate-200',
+            dot: 'bg-slate-500',
+          }
+        );
+      }
+
+      function renderExamGrid() {
+        const filtered = getFilteredExams();
+        loadingStateEl.classList.add('hidden');
+        errorStateEl.classList.add('hidden');
+
+        statTotalExamsEl.textContent = String(state.allExams.length);
+
+        const categoryLabel =
+          state.activeCategory === 'Tất cả'
+            ? 'tất cả chuyên đề'
+            : `chuyên đề "${state.activeCategory}"`;
+        resultSummaryEl.innerHTML = `Hiển thị <strong class="text-slate-800">${filtered.length}</strong> / ${state.allExams.length} bài thi (${escapeHtml(categoryLabel)}) • Nguồn: <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">${escapeHtml(state.sourceLabel)}</code>`;
+
+        if (filtered.length === 0) {
+          examGridEl.classList.add('hidden');
+          emptyStateEl.classList.remove('hidden');
+          return;
+        }
+
+        emptyStateEl.classList.add('hidden');
+        examGridEl.classList.remove('hidden');
+
+        examGridEl.innerHTML = filtered
+          .map((exam) => {
+            const style = getCategoryStyle(exam.category);
+            const examUrl = exam.file
+              ? `exam.html?file=${encodeURIComponent(exam.file)}`
+              : 'exam.html?mode=custom';
+
+            const levelHtml = exam.level
+              ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">${escapeHtml(exam.level)}</span>`
+              : '';
+
+            return `
+              <article class="exam-card bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between h-full">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3.5">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${style.badge}">
+                      <span class="w-1.5 h-1.5 rounded-full ${style.dot}"></span>
+                      ${escapeHtml(exam.category)}
+                    </span>
+                    ${levelHtml}
+                  </div>
+
+                  <h2 class="text-lg font-bold text-slate-900 leading-snug line-clamp-2">
+                    ${escapeHtml(exam.title)}
+                  </h2>
+
+                  <p class="mt-2.5 text-sm text-slate-600 leading-relaxed line-clamp-3">
+                    ${escapeHtml(exam.description)}
+                  </p>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-100">
+                  <div class="flex items-center justify-between gap-3 mb-4 text-xs font-medium text-slate-600">
+                    <div class="inline-flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                      <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+                      </svg>
+                      <span>${exam.time_limit_minutes} phút</span>
+                    </div>
+
+                    <div class="inline-flex items-center gap-1.5 bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-100">
+                      <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                      </svg>
+                      <span>${exam.question_count} câu hỏi</span>
+                    </div>
+                  </div>
+
+                  <a
+                    href="${examUrl}"
+                    class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white text-sm font-semibold shadow-sm shadow-brand-600/20 transition-colors"
+                  >
+                    <span>Vào thi</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                    </svg>
+                  </a>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      function showErrorState(message) {
+        loadingStateEl.classList.add('hidden');
+        examGridEl.classList.add('hidden');
+        emptyStateEl.classList.add('hidden');
+        errorStateEl.classList.remove('hidden');
+        statTotalExamsEl.textContent = '0';
+        resultSummaryEl.textContent = 'Chưa tải được danh sách đề từ catalog.json.';
+        if (message) {
+          errorDetailEl.textContent = message;
+        }
+        renderCategoryFilters();
+      }
+
+      function applyCatalogData(rawData, sourceLabel) {
+        const list = extractExamList(rawData);
+        if (!list) {
+          showErrorState(
+            'Cấu trúc file catalog.json không hợp lệ. File cần chứa một mảng danh sách bài thi ([]) hoặc đối tượng có khóa "exams".'
+          );
+          return;
+        }
+        state.allExams = list.map((item, idx) => normalizeCatalogItem(item, idx));
+        state.sourceLabel = sourceLabel;
+        renderCategoryFilters();
+        renderExamGrid();
+      }
+
+      async function loadCatalog() {
+        loadingStateEl.classList.remove('hidden');
+        errorStateEl.classList.add('hidden');
+        emptyStateEl.classList.add('hidden');
+        examGridEl.classList.add('hidden');
+
+        try {
+          const response = await fetch(CATALOG_URL, { cache: 'no-store' });
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status} — Không tìm thấy file ${CATALOG_URL}`);
+          }
+          const data = await response.json();
+          applyCatalogData(data, CATALOG_URL);
+        } catch (err) {
+          const isFileProtocol = window.location.protocol === 'file:';
+          const detailMsg = isFileProtocol
+            ? 'Bạn đang mở file trực tiếp qua giao thức file:// nên trình duyệt chặn việc đọc ./data/catalog.json. Hãy bấm "+ Tự nạp đề JSON ngay", chọn file catalog.json từ máy, hoặc chạy trang web qua Live Server.'
+            : `Chi tiết lỗi: ${err.message}. Hãy kiểm tra lại sự tồn tại của file ./data/catalog.json hoặc dùng tính năng "+ Tự nạp đề JSON".`;
+          showErrorState(detailMsg);
+        }
+      }
+
+      // Sự kiện tìm kiếm
+      searchInputEl.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        clearSearchBtnEl.classList.toggle('hidden', state.searchQuery.length === 0);
+        renderExamGrid();
+      });
+
+      clearSearchBtnEl.addEventListener('click', () => {
+        state.searchQuery = '';
+        searchInputEl.value = '';
+        clearSearchBtnEl.classList.add('hidden');
+        searchInputEl.focus();
+        renderExamGrid();
+      });
+
+      btnResetFiltersEl.addEventListener('click', () => {
+        state.activeCategory = 'Tất cả';
+        state.searchQuery = '';
+        searchInputEl.value = '';
+        clearSearchBtnEl.classList.add('hidden');
+        renderCategoryFilters();
+        renderExamGrid();
+      });
+
+      // Nạp catalog.json thủ công từ máy khi chạy offline
+      btnPickLocalCatalogEl.addEventListener('click', () => {
+        localCatalogInputEl.click();
+      });
+
+      localCatalogInputEl.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(String(reader.result || ''));
+            applyCatalogData(parsed, file.name);
+          } catch (parseErr) {
+            showErrorState(`File "${file.name}" không đúng định dạng JSON: ${parseErr.message}`);
+          }
+        };
+        reader.onerror = () => {
+          showErrorState(`Không thể đọc file "${file.name}". Vui lòng thử lại.`);
+        };
+        reader.readAsText(file, 'UTF-8');
+        e.target.value = '';
+      });
+
+      btnRetryFetchEl.addEventListener('click', loadCatalog);
+
+      // Khởi chạy
+      renderCategoryFilters();
+      loadCatalog();
+    })();
+  </script>
+</body>
+</html>
