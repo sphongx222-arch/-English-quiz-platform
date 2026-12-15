@@ -75,10 +75,16 @@
         </div>
       </a>
 
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2.5">
+        <a
+          href="admin.html"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition-colors"
+        >
+          <span>Quản trị Admin</span>
+        </a>
         <a
           href="exam.html?mode=custom"
-          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white text-sm font-semibold shadow-sm shadow-brand-600/25 transition-colors"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 active:bg-brand-800 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-brand-600/25 transition-colors"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
@@ -132,12 +138,8 @@
     <!-- Thanh bộ lọc chuyên đề & tìm kiếm -->
     <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm mb-8">
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-        <!-- Nút lọc chuyên đề -->
-        <div class="flex flex-wrap items-center gap-2" id="category-filters" role="tablist" aria-label="Bộ lọc chuyên đề">
-          <!-- Render động qua JS -->
-        </div>
+        <div class="flex flex-wrap items-center gap-2" id="category-filters" role="tablist" aria-label="Bộ lọc chuyên đề"></div>
 
-        <!-- Ô tìm kiếm nhanh -->
         <div class="relative w-full lg:w-80">
           <svg class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
@@ -162,9 +164,8 @@
         </div>
       </div>
 
-      <!-- Dòng trạng thái kết quả -->
       <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-        <div id="result-summary">Đang tải danh sách bộ đề từ <code class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono">./data/catalog.json</code>...</div>
+        <div id="result-summary">Đang tải danh sách bộ đề...</div>
         <div class="flex items-center gap-2">
           <label for="local-catalog-input" class="cursor-pointer inline-flex items-center gap-1.5 text-brand-600 hover:text-brand-700 font-medium">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -211,7 +212,7 @@
       </div>
     </div>
 
-    <!-- Thông báo lỗi tải catalog.json (ví dụ mở trực tiếp qua file://) -->
+    <!-- Thông báo lỗi tải danh sách đề -->
     <div id="error-state" class="hidden bg-white rounded-2xl border border-amber-200 p-6 sm:p-8 shadow-sm">
       <div class="flex flex-col sm:flex-row items-start gap-4">
         <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
@@ -220,14 +221,18 @@
           </svg>
         </div>
         <div class="flex-1">
-          <h2 class="text-lg font-bold text-slate-900">Không thể tự động đọc file <code class="font-mono text-base bg-slate-100 px-1.5 py-0.5 rounded">./data/catalog.json</code></h2>
-          <p id="error-detail" class="mt-2 text-sm text-slate-600 leading-relaxed">
-            Trình duyệt thường chặn lệnh <code class="font-mono bg-slate-100 px-1 rounded">fetch()</code> khi mở trực tiếp file HTML từ ổ cứng (<code class="font-mono bg-slate-100 px-1 rounded">file://</code>) hoặc file <code class="font-mono bg-slate-100 px-1 rounded">./data/catalog.json</code> chưa được tạo.
-          </p>
+          <h2 class="text-lg font-bold text-slate-900">Chưa tải được danh sách bộ đề</h2>
+          <p id="error-detail" class="mt-2 text-sm text-slate-600 leading-relaxed"></p>
           <div class="mt-5 flex flex-wrap items-center gap-3">
             <a
-              href="exam.html?mode=custom"
+              href="admin.html"
               class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold shadow-sm transition-colors"
+            >
+              <span>Vào trang Admin thêm đề</span>
+            </a>
+            <a
+              href="exam.html?mode=custom"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 text-sm font-semibold transition-colors"
             >
               <span>+ Tự nạp đề JSON ngay</span>
             </a>
@@ -246,35 +251,32 @@
               <span>Thử tải lại</span>
             </button>
           </div>
-          <div class="mt-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
-            <span class="font-semibold text-slate-700">Mẹo chạy cục bộ có server:</span> Mở thư mục dự án bằng VS Code Live Server hoặc chạy lệnh <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200">python3 -m http.server 8000</code> rồi truy cập <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200">http://localhost:8000</code>.
-          </div>
         </div>
       </div>
     </div>
 
-    <!-- Trạng thái không có kết quả khớp bộ lọc -->
+    <!-- Trạng thái không có kết quả -->
     <div id="empty-state" class="hidden bg-white rounded-2xl border border-slate-200 p-12 text-center">
       <div class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-4">
         <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
       </div>
-      <h3 class="text-base font-bold text-slate-900">Không tìm thấy bài thi phù hợp</h3>
-      <p class="mt-1.5 text-sm text-slate-500">Thử chọn chuyên đề khác hoặc xóa từ khóa tìm kiếm hiện tại.</p>
-      <button
-        type="button"
-        id="btn-reset-filters"
-        class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-sm font-semibold transition-colors"
-      >
-        Đặt lại bộ lọc
-      </button>
+      <h3 class="text-base font-bold text-slate-900">Chưa có bài thi phù hợp</h3>
+      <p class="mt-1.5 text-sm text-slate-500">Thử chọn chuyên đề khác, xóa từ khóa tìm kiếm hoặc vào Admin để tạo đề mới.</p>
+      <div class="mt-5 flex justify-center gap-3">
+        <button
+          type="button"
+          id="btn-reset-filters"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-sm font-semibold transition-colors"
+        >
+          Đặt lại bộ lọc
+        </button>
+      </div>
     </div>
 
     <!-- Danh sách thẻ bài thi -->
-    <section id="exam-grid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-label="Danh sách bài thi">
-      <!-- Render động qua JS -->
-    </section>
+    <section id="exam-grid" class="hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" aria-label="Danh sách bài thi"></section>
   </main>
 
   <!-- Chân trang -->
@@ -284,7 +286,7 @@
         <span class="font-semibold text-slate-700">EngPrep EdTech Platform</span> — Luyện thi Tiếng Anh trắc nghiệm 50 câu chuẩn hóa.
       </div>
       <div class="flex items-center gap-4">
-        <span>Nguồn dữ liệu: <code class="font-mono text-slate-600">./data/catalog.json</code></span>
+        <a href="admin.html" class="text-slate-600 hover:text-slate-900 font-semibold">Quản trị Admin</a>
         <a href="exam.html?mode=custom" class="text-brand-600 hover:text-brand-700 font-semibold">Tự nạp đề JSON →</a>
       </div>
     </div>
@@ -295,8 +297,8 @@
       'use strict';
 
       const CATALOG_URL = './data/catalog.json';
+      const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbz8WdgUAQmavktBDqC78kt-Jr3SWCvF2TF0oSgF3lNf2QGmeuQVAFxjCvJcu04g0Q/exec';
 
-      // 3 chuyên đề cốt lõi theo yêu cầu kỹ thuật
       const CORE_CATEGORIES = [
         'Tất cả',
         'Từ vựng theo chủ đề',
@@ -304,7 +306,6 @@
         'Đề tổng hợp',
       ];
 
-      // Màu sắc badge cho từng chuyên đề
       const CATEGORY_STYLES = {
         'Từ vựng theo chủ đề': {
           badge: 'bg-blue-50 text-blue-700 border-blue-200',
@@ -324,10 +325,9 @@
         allExams: [],
         activeCategory: 'Tất cả',
         searchQuery: '',
-        sourceLabel: CATALOG_URL,
+        sourceLabel: 'Google Drive',
       };
 
-      // DOM elements
       const categoryFiltersEl = document.getElementById('category-filters');
       const searchInputEl = document.getElementById('search-input');
       const clearSearchBtnEl = document.getElementById('clear-search-btn');
@@ -361,7 +361,6 @@
           .trim();
       }
 
-      // Chuẩn hóa từng mục bài thi từ catalog.json để tương thích nhiều biến thể key
       function normalizeCatalogItem(raw, index) {
         const category =
           raw.category ||
@@ -390,7 +389,11 @@
         );
 
         const filePath =
-          raw.file || raw.path || raw.json_file || raw.url || '';
+          raw.file ||
+          raw.path ||
+          raw.json_file ||
+          raw.url ||
+          (raw.id ? `id:${raw.id}` : '');
 
         const level = raw.level || raw.difficulty || '';
 
@@ -515,9 +518,9 @@
         examGridEl.innerHTML = filtered
           .map((exam) => {
             const style = getCategoryStyle(exam.category);
-            const examUrl = exam.file
-              ? `exam.html?file=${encodeURIComponent(exam.file)}`
-              : 'exam.html?mode=custom';
+            const examUrl = exam.file.startsWith('id:')
+              ? `exam.html?id=${encodeURIComponent(exam.file.slice(3))}`
+              : (exam.file ? `exam.html?file=${encodeURIComponent(exam.file)}` : 'exam.html?mode=custom');
 
             const levelHtml = exam.level
               ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">${escapeHtml(exam.level)}</span>`
@@ -582,7 +585,7 @@
         emptyStateEl.classList.add('hidden');
         errorStateEl.classList.remove('hidden');
         statTotalExamsEl.textContent = '0';
-        resultSummaryEl.textContent = 'Chưa tải được danh sách đề từ catalog.json.';
+        resultSummaryEl.textContent = 'Chưa tải được danh sách đề.';
         if (message) {
           errorDetailEl.textContent = message;
         }
@@ -592,9 +595,7 @@
       function applyCatalogData(rawData, sourceLabel) {
         const list = extractExamList(rawData);
         if (!list) {
-          showErrorState(
-            'Cấu trúc file catalog.json không hợp lệ. File cần chứa một mảng danh sách bài thi ([]) hoặc đối tượng có khóa "exams".'
-          );
+          showErrorState('Cấu trúc dữ liệu danh sách đề không hợp lệ.');
           return;
         }
         state.allExams = list.map((item, idx) => normalizeCatalogItem(item, idx));
@@ -609,23 +610,51 @@
         emptyStateEl.classList.add('hidden');
         examGridEl.classList.add('hidden');
 
+        let combined = [];
+        let gasSuccess = false;
+        let localSuccess = false;
+
+        // 1. Tải danh sách đề trực tuyến từ Google Drive (Apps Script)
         try {
-          const response = await fetch(CATALOG_URL, { cache: 'no-store' });
-          if (!response.ok) {
-            throw new Error(`HTTP ${response.status} — Không tìm thấy file ${CATALOG_URL}`);
+          const gasRes = await fetch(`${GAS_API_URL}?action=catalog`, { cache: 'no-store' });
+          if (gasRes.ok) {
+            const gasJson = await gasRes.json();
+            if (gasJson.ok && Array.isArray(gasJson.data)) {
+              combined = combined.concat(gasJson.data);
+              gasSuccess = true;
+            }
           }
-          const data = await response.json();
-          applyCatalogData(data, CATALOG_URL);
         } catch (err) {
-          const isFileProtocol = window.location.protocol === 'file:';
-          const detailMsg = isFileProtocol
-            ? 'Bạn đang mở file trực tiếp qua giao thức file:// nên trình duyệt chặn việc đọc ./data/catalog.json. Hãy bấm "+ Tự nạp đề JSON ngay", chọn file catalog.json từ máy, hoặc chạy trang web qua Live Server.'
-            : `Chi tiết lỗi: ${err.message}. Hãy kiểm tra lại sự tồn tại của file ./data/catalog.json hoặc dùng tính năng "+ Tự nạp đề JSON".`;
-          showErrorState(detailMsg);
+          // Tiếp tục kiểm tra nguồn dự phòng ./data/catalog.json
+        }
+
+        // 2. Tải thêm danh sách đề tĩnh từ ./data/catalog.json (nếu có)
+        try {
+          const localRes = await fetch(CATALOG_URL, { cache: 'no-store' });
+          if (localRes.ok) {
+            const localJson = await localRes.json();
+            const list = extractExamList(localJson);
+            if (list) {
+              combined = combined.concat(list);
+              localSuccess = true;
+            }
+          }
+        } catch (err) {
+          // Bỏ qua nếu không có catalog.json cục bộ
+        }
+
+        if (gasSuccess || localSuccess) {
+          const sourceLabel = gasSuccess && localSuccess
+            ? 'Google Drive & ./data/catalog.json'
+            : (gasSuccess ? 'Google Drive' : CATALOG_URL);
+          applyCatalogData(combined, sourceLabel);
+        } else {
+          showErrorState(
+            'Không thể kết nối tới Google Drive hoặc ./data/catalog.json. Bạn có thể vào trang Admin để thêm đề mới, hoặc dùng nút "+ Tự nạp đề JSON ngay".'
+          );
         }
       }
 
-      // Sự kiện tìm kiếm
       searchInputEl.addEventListener('input', (e) => {
         state.searchQuery = e.target.value;
         clearSearchBtnEl.classList.toggle('hidden', state.searchQuery.length === 0);
@@ -649,7 +678,6 @@
         renderExamGrid();
       });
 
-      // Nạp catalog.json thủ công từ máy khi chạy offline
       btnPickLocalCatalogEl.addEventListener('click', () => {
         localCatalogInputEl.click();
       });
@@ -676,7 +704,6 @@
 
       btnRetryFetchEl.addEventListener('click', loadCatalog);
 
-      // Khởi chạy
       renderCategoryFilters();
       loadCatalog();
     })();

@@ -420,14 +420,17 @@
     (function () {
       'use strict';
 
+      // URL Google Apps Script đã gắn cố định
+      const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbz8WdgUAQmavktBDqC78kt-Jr3SWCvF2TF0oSgF3lNf2QGmeuQVAFxjCvJcu04g0Q/exec';
+
       // ==========================================
       // 1. TRẠNG THÁI ỨNG DỤNG
       // ==========================================
       const state = {
         examData: null,
         flatQuestions: [],
-        answers: {},        // { [questionId]: 'A' | 'B' | 'C' | 'D' }
-        flagged: {},        // { [questionId]: true | false }
+        answers: {},
+        flagged: {},
         submitted: false,
         candidate: {
           fullname: '',
@@ -540,7 +543,6 @@
         const voices = window.speechSynthesis.getVoices() || [];
         if (!voices.length) return null;
 
-        // Ưu tiên giọng Anh - Anh (en-GB)
         const gbExact = voices.find(
           (v) => v.lang && v.lang.toLowerCase() === 'en-gb'
         );
@@ -551,7 +553,6 @@
         );
         if (gbPrefix) return gbPrefix;
 
-        // Dự phòng các giọng tiếng Anh khác
         const enAny = voices.find(
           (v) => v.lang && v.lang.toLowerCase().startsWith('en')
         );
@@ -581,7 +582,6 @@
         const cleanText = String(text || '').trim();
         if (!cleanText) return;
 
-        // Nếu đang bấm lại đúng nút đang phát thì dừng đọc
         const isSameBtn = state.activeSpeechBtn === triggerBtn && window.speechSynthesis.speaking;
         window.speechSynthesis.cancel();
         clearSpeakingHighlight();
@@ -632,7 +632,6 @@
 
       function formatQuestionText(rawText) {
         const safe = escapeHtml(rawText || '');
-        // Làm nổi bật từ gợi ý in hoa trong ngoặc vuông [WORD] hoặc chỗ trống ______
         return safe
           .replace(/\[([A-Z0-9\-\s]{2,})\]/g, '<span class="inline-block px-2 py-0.5 mx-0.5 rounded-md bg-indigo-50 border border-indigo-200 text-indigo-700 font-bold text-xs sm:text-sm tracking-wide">[$1]</span>')
           .replace(/_{3,}/g, '<span class="inline-block min-w-[64px] border-b-2 border-slate-400 text-center font-semibold text-brand-700 px-1">______</span>')
@@ -741,7 +740,31 @@
         const params = new URLSearchParams(window.location.search);
         const mode = params.get('mode');
         const fileParam = params.get('file');
+        const idParam = params.get('id');
+        const apiParam = params.get('api') || DEFAULT_GAS_URL;
 
+        // 1. Học sinh mở link do Admin tạo (?id=...)
+        if (idParam && apiParam) {
+          setupModeBadgeEl.textContent = `Đề thi trực tuyến: ${idParam}`;
+          try {
+            const response = await fetch(`${apiParam}?action=get&id=${encodeURIComponent(idParam)}`, { cache: 'no-store' });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const result = await response.json();
+            if (!result.ok || !result.data) {
+              throw new Error(result.error || 'Không tìm thấy dữ liệu đề thi.');
+            }
+            applyLoadedExam(result.data, 'Đề thi đã sẵn sàng');
+            return;
+          } catch (err) {
+            setupModeBadgeEl.textContent = 'Lỗi tải đề';
+            setupFetchAlertEl.classList.remove('hidden');
+            setupFetchAlertMsgEl.textContent = `Không thể tải đề "${idParam}" từ máy chủ Google Drive (${err.message}).`;
+            customJsonSectionEl.classList.remove('hidden');
+            return;
+          }
+        }
+
+        // 2. Chế độ tự nạp JSON thủ công (?mode=custom)
         if (mode === 'custom' || !fileParam) {
           setupModeBadgeEl.textContent = 'Chế độ tự nạp đề JSON';
           setupExamTitleEl.textContent = 'Tự nạp đề thi từ mã JSON';
@@ -750,6 +773,7 @@
           return;
         }
 
+        // 3. Chế độ tải đề tĩnh từ GitHub (?file=./data/...)
         setupModeBadgeEl.textContent = `Nguồn đề: ${fileParam}`;
         try {
           const response = await fetch(fileParam, { cache: 'no-store' });
@@ -769,7 +793,6 @@
         }
       }
 
-      // Đọc file JSON từ máy tính
       inputJsonFileEl.addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -792,7 +815,6 @@
         e.target.value = '';
       });
 
-      // Kiểm tra nhanh khi người dùng dán JSON
       inputJsonTextEl.addEventListener('input', () => {
         const raw = inputJsonTextEl.value.trim();
         if (!raw) {
@@ -810,7 +832,6 @@
         }
       });
 
-      // Nút nạp mẫu cấu trúc JSON chuẩn để test nhanh
       btnLoadSampleJsonEl.addEventListener('click', () => {
         const sample = {
           exam_title: 'Đề mẫu kiểm tra nhanh cấu trúc 5 phần (5 câu minh họa)',
@@ -926,7 +947,6 @@
         jsonValidationStatusEl.textContent = `✓ Đã nạp đề mẫu thành công (${norm.flatQuestions.length} câu).`;
       });
 
-      // Bắt đầu làm bài
       btnStartExamEl.addEventListener('click', () => {
         const fullname = inputFullnameEl.value.trim();
         const className = inputClassEl.value.trim();
@@ -943,7 +963,6 @@
           return;
         }
 
-        // Nếu chưa có examData thì thử đọc từ ô JSON
         if (!state.examData || !customJsonSectionEl.classList.contains('hidden')) {
           const rawText = inputJsonTextEl.value.trim();
           if (rawText) {
@@ -1002,7 +1021,6 @@
       function renderExamContent() {
         const partsHtml = state.examData.parts
           .map((part) => {
-            // Khung bài đọc (nếu Part có passage - thường là Part 4)
             const passageHtml = part.passage
               ? `
                 <div class="passage-card bg-slate-50 border border-slate-200 rounded-2xl p-5 sm:p-6 mb-5">
@@ -1100,7 +1118,6 @@
                       ${optionsHtml}
                     </div>
 
-                    <!-- Khung giải thích chi tiết (mở sau khi nộp bài) -->
                     <div
                       id="explanation-${q.id}"
                       class="hidden mt-4 rounded-xl bg-slate-50 border border-slate-200 p-4 text-xs sm:text-sm text-slate-700 leading-relaxed"
@@ -1136,7 +1153,6 @@
       }
 
       function attachQuestionEventListeners() {
-        // Chọn đáp án
         questionsContainerEl.querySelectorAll('input[type="radio"]').forEach((radio) => {
           radio.addEventListener('change', (e) => {
             if (state.submitted) return;
@@ -1147,7 +1163,6 @@
           });
         });
 
-        // Gắn cờ xem lại
         questionsContainerEl.querySelectorAll('.flag-btn').forEach((btn) => {
           btn.addEventListener('click', () => {
             if (state.submitted) return;
@@ -1165,7 +1180,6 @@
           });
         });
 
-        // Phát âm thanh Web Speech API
         questionsContainerEl.querySelectorAll('.speak-btn').forEach((btn) => {
           btn.addEventListener('click', (e) => {
             e.preventDefault();
@@ -1314,7 +1328,6 @@
           clearInterval(state.timerInterval);
         }
 
-        // Khóa toàn bộ input radio và nút gắn cờ
         questionsContainerEl.querySelectorAll('input[type="radio"]').forEach((input) => {
           input.disabled = true;
         });
@@ -1343,7 +1356,6 @@
 
           const cardEl = document.getElementById(`question-card-${q.id}`);
           if (cardEl) {
-            // Hiển thị badge Đúng / Sai ở tiêu đề câu
             const statusBadge = cardEl.querySelector('.result-status-badge');
             if (statusBadge) {
               statusBadge.classList.remove('hidden');
@@ -1359,12 +1371,10 @@
               }
             }
 
-            // Hiện toàn bộ phiên âm IPA của các đáp án (nếu có)
             cardEl.querySelectorAll('.ipa-tag').forEach((ipaEl) => {
               ipaEl.classList.remove('hidden');
             });
 
-            // Tô màu đáp án đúng (xanh) và đáp án sai thí sinh chọn (đỏ)
             cardEl.querySelectorAll('.option-row').forEach((rowEl) => {
               const optLabel = rowEl.getAttribute('data-label');
               const letterEl = rowEl.querySelector('.option-letter');
@@ -1386,7 +1396,6 @@
               }
             });
 
-            // Mở khung giải thích chi tiết
             const expEl = document.getElementById(`explanation-${q.id}`);
             if (expEl) {
               expEl.classList.remove('hidden');
@@ -1396,16 +1405,13 @@
           updatePaletteItem(q.id);
         });
 
-        // Tính điểm thang 10 (với 50 câu = 0.2 điểm/câu)
         const rawScore = total > 0 ? (correctCount / total) * 10 : 0;
         const formattedScore = rawScore.toFixed(1);
 
-        // Thời gian thực tế làm bài
         const elapsedSec = state.startTimestamp
           ? Math.min(state.totalSeconds, Math.max(1, Math.round((state.endTimestamp - state.startTimestamp) / 1000)))
           : state.totalSeconds - state.remainingSeconds;
 
-        // Cập nhật phiếu điểm
         document.getElementById('pdf-exam-title').textContent = state.examData.exam_title;
         document.getElementById('res-fullname').textContent = state.candidate.fullname;
         document.getElementById('res-class').textContent = state.candidate.className;
@@ -1416,7 +1422,6 @@
         document.getElementById('res-unanswered').textContent = `${unansweredCount}`;
         document.getElementById('res-duration').textContent = formatTime(elapsedSec);
 
-        // Chuyển đổi trạng thái giao diện
         resultBannerEl.classList.remove('hidden');
         activeCandidateBarEl.classList.add('hidden');
 
